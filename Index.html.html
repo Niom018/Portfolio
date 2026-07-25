@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niamul Hasan — SQA Engineer &amp; SDET</title>
+<meta name="description" content="Niamul Hasan — SQA Engineer, SDET, and Test Automation &amp; DevOps specialist. Portfolio of Playwright, API, performance, and CI/CD automation projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #0D1117;
+    --bg-surface: #131920;
+    --bg-surface-hover: #171E27;
+    --border: #262E38;
+    --border-soft: #1B222B;
+    --text-primary: #E6EDF3;
+    --text-secondary: #8B949E;
+    --text-muted: #5D6874;
+    --accent: #4FD8C4;
+    --accent-dim: #2C4A47;
+    --accent-soft: rgba(79, 216, 196, 0.1);
+    --font-display: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+    --max-width: 1040px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent-dim); color: var(--text-primary); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-brand {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-brand .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* ---------- Hero / Terminal ---------- */
+  .hero {
+    padding: 88px 0 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+  }
+
+  .hero p.lede {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 46ch;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0D1117;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover { background: #63e3d1; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-primary);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Terminal window */
+  .terminal {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-surface-hover);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terminal-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .terminal-dot.red { background: #FF5F56; }
+  .terminal-dot.yellow { background: #FFBD2E; }
+  .terminal-dot.green { background: #27C93F; }
+
+  .terminal-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  .terminal-body {
+    padding: 22px 20px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    min-height: 220px;
+  }
+
+  .term-line { margin-bottom: 6px; white-space: pre-wrap; }
+  .prompt { color: var(--accent); }
+  .term-output { color: var(--text-secondary); }
+  .term-output strong { color: var(--text-primary); font-weight: 600; }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--accent);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 72px 0; border-top: 1px solid var(--border-soft); }
+
+  .section-head { margin-bottom: 40px; }
+
+  .section-head .eyebrow { margin-bottom: 8px; }
+
+  .section-head h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* ---------- About ---------- */
+  .about-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .fact {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .fact .fact-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .fact .fact-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* ---------- Skills ---------- */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .skill-group {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+  }
+
+  .skill-group h3 {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: var(--bg-surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 12px;
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--bg-surface) 0%, #121A22 100%);
+    border-color: var(--accent-dim);
+  }
+
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .project-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .project-card p {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+    flex-grow: 1;
+  }
+
+  .tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .tech-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+  }
+
+  .project-link:hover { text-decoration: underline; }
+
+  /* ---------- Certifications ---------- */
+  .cert-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-dim);
+    border-radius: 10px;
+    padding: 26px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cert-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .cert-card p { font-size: 14px; color: var(--text-secondary); }
+  .cert-meta {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .badge-check {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-dim);
+    border-radius: 100px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-block {
+    text-align: center;
+    padding: 56px 0 20px;
+  }
+
+  .contact-block h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .contact-block p {
+    color: var(--text-secondary);
+    max-width: 50ch;
+    margin: 0 auto 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 0 48px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .cursor { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-facts, .skill-groups, .project-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: auto; }
+    .hero h1 { font-size: 34px; }
+  }
+
+  @media (max-width: 620px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      gap: 16px;
+    }
+    .cert-card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="nav-brand"><span class="dot"></span>niamul@sdet</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">~/about</a></li>
+      <li><a href="#skills">~/skills</a></li>
+      <li><a href="#projects">~/projects</a></li>
+      <li><a href="#certs">~/certs</a></li>
+      <li><a href="#contact">~/contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top: none;">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">SQA Engineer · SDET</span>
+        <h1>I build automation that catches what manual testing misses.</h1>
+        <p class="lede">Test automation and DevOps engineer specializing in Playwright, API testing, and CI/CD pipelines — turning fragile release processes into reliable, repeatable ones.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="mailto:hasanniamul44@gmail.com" class="btn btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Terminal window introducing Niamul Hasan as an SQA Engineer and SDET, open to work in Dhaka, Bangladesh, remote friendly.">
+        <div class="terminal-bar">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">niamul@sdet: ~</span>
+        </div>
+        <div class="terminal-body" id="terminalBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">01 · About</span>
+        <h2>Where QA meets delivery.</h2>
+      </div>
+      <p class="about-text">
+        CSE graduate with hands-on experience in software quality assurance and DevOps practices.
+        Certified in Full Stack SQA and Software Test Automation through Road to SDET (Batch 18) —
+        70+ hours covering manual testing, API automation, performance testing, and CI/CD.
+        I build test suites with Playwright and Postman, wire them into GitHub Actions pipelines,
+        and provision the infrastructure they run on with Terraform and AWS. I like the parts of QA
+        most people skip: reading the actual network response, checking whether a "PENDING" badge
+        really means pending, and figuring out why a test passes locally but not in CI.
+      </p>
+      <div class="about-facts">
+        <div class="fact">
+          <div class="fact-label">Based in</div>
+          <div class="fact-value">Dhaka, Bangladesh</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Status</div>
+          <div class="fact-value">Open to work · Remote friendly</div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">Focus</div>
+          <div class="fact-value">SDET · Test Automation · DevOps</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">02 · Skills</span>
+        <h2>Tools I reach for.</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Testing &amp; QA</h3>
+          <div class="pill-row">
+            <span class="pill">Playwright</span>
+            <span class="pill">Postman</span>
+            <span class="pill">Newman</span>
+            <span class="pill">k6</span>
+            <span class="pill">Manual Testing</span>
+            <span class="pill">Test Case Design</span>
+            <span class="pill">Bug Reporting</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>DevOps &amp; Cloud</h3>
+          <div class="pill-row">
+            <span class="pill">Docker</span>
+            <span class="pill">GitHub Actions</span>
+            <span class="pill">Terraform</span>
+            <span class="pill">AWS (EC2, S3, IAM)</span>
+            <span class="pill">Linux / Bash</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <div class="pill-row">
+            <span class="pill">TypeScript</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Java</span>
+            <span class="pill">SQL / MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">03 · Projects</span>
+        <h2>Things I've shipped and broken on purpose.</h2>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card featured">
+          <span class="project-tag">Featured · End-to-end automation</span>
+          <h3>dMoney Agent Lifecycle — Playwright E2E Automation</h3>
+          <p>Full agent lifecycle automated end to end: signup, admin activation, SYSTEM funding, balance verification, and customer deposits. Built a custom IMAP-based OTP reader to handle real email verification unattended, and a CI/CD pipeline via GitHub Actions.</p>
+          <div class="tech-row">
+            <span class="tech-chip">Playwright</span>
+            <span class="tech-chip">TypeScript</span>
+            <span class="tech-chip">Node.js</span>
+            <span class="tech-chip">GitHub Actions</span>
+            <span class="tech-chip">OOP</span>
+          </div>
+          <a class="project-link" href="https://github.com/Niom018/PlayWright-Test-Automation" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <span class="project-tag">API Testing</span>
+          <h3>DMoney API Integration Testing</h3>
+          <p>32 positive and negative test cases against a financial transaction API, automated with Newman, with a published, shareable API doc.</p>
+          <div class="tech-row">
+            <span class="tech-chip">Postman</span>
+            <span class="tech-chip">Newman</span>
+          </div>
+          <a class="project-link" href="https://github.com/Niom018/DMoney-API-Integration-Testing" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <span class="project-tag">Performance Testing</span>
+          <h3>Performance Testing with k6</h3>
+          <p>Functional and ramping-load scripts across two APIs — up to 25 virtual users, p95 thresholds, 0% failure rate across 1,464+ requests.</p>
+          <div class="tech-row">
+            <span class="tech-chip">k6</span>
+            <span class="tech-chip">JavaScript</span>
+          </div>
+          <a class="project-link" href="https://github.com/Niom018/Performance-Testing-w-K6" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <span class="project-tag">Infrastructure as Code</span>
+          <h3>AWS Cloud Infrastructure with Terraform</h3>
+          <p>EC2, S3, and a least-privilege security group, fully provisioned as code with complete init/plan/apply/destroy lifecycle.</p>
+          <div class="tech-row">
+            <span class="tech-chip">Terraform</span>
+            <span class="tech-chip">AWS</span>
+          </div>
+          <a class="project-link" href="https://github.com/Niom018/AWS-Terraform-Infrastructure" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+        <article class="project-card">
+          <span class="project-tag">CI/CD · DevOps</span>
+          <h3>CI/CD Pipeline for Todo Application</h3>
+          <p>Containerized a Node.js/MySQL app and built a GitHub Actions pipeline running 9 automated integration tests against a live database on every push.</p>
+          <div class="tech-row">
+            <span class="tech-chip">Docker</span>
+            <span class="tech-chip">GitHub Actions</span>
+            <span class="tech-chip">Jest</span>
+          </div>
+          <a class="project-link" href="https://github.com/Niom018/ToDo-App-Devops-Pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <span class="eyebrow">04 · Certification</span>
+        <h2>Credentials.</h2>
+      </div>
+      <div class="cert-card">
+        <div>
+          <h3>Full Stack SQA and Software Test Automation</h3>
+          <p>Road to SDET — Batch 18 · 70+ hour program</p>
+          <div class="cert-meta">Certificate No. NH91974 · Issued July 2026</div>
+        </div>
+        <span class="badge-check">✓ Verified</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-bottom: none;">
+    <div class="wrap contact-block reveal">
+      <span class="eyebrow">05 · Contact</span>
+      <h2>Let's work together.</h2>
+      <p>Open to entry-level SDET, QA Automation, and DevOps roles — on-site or remote.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:hasanniamul44@gmail.com">✉ Email Me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/niamulhasan11/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Niom018" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  built by niamul hasan · last deployed <span id="deployDate"></span>
+</footer>
+
+<script>
+  // Terminal typewriter sequence
+  const lines = [
+    { type: 'prompt', text: '$ whoami' },
+    { type: 'output', text: '<strong>Niamul Hasan</strong> — SQA Engineer & SDET' },
+    { type: 'prompt', text: '$ cat focus.txt' },
+    { type: 'output', text: 'Test Automation · API Testing · CI/CD · DevOps' },
+    { type: 'prompt', text: '$ status --check' },
+    { type: 'output', text: '<strong style="color:#4FD8C4">✓</strong> Open to work — Dhaka, Bangladesh (Remote OK)' },
+  ];
+
+  const body = document.getElementById('terminalBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderStatic() {
+    body.innerHTML = lines.map(l =>
+      `<div class="term-line ${l.type === 'prompt' ? 'prompt' : 'term-output'}">${l.text}</div>`
+    ).join('') + '<span class="cursor"></span>';
+  }
+
+  async function typeSequence() {
+    for (const line of lines) {
+      const el = document.createElement('div');
+      el.className = 'term-line ' + (line.type === 'prompt' ? 'prompt' : 'term-output');
+      body.appendChild(el);
+
+      if (line.type === 'prompt') {
+        for (let i = 0; i <= line.text.length; i++) {
+          el.textContent = line.text.slice(0, i);
+          await new Promise(r => setTimeout(r, 18));
+        }
+        await new Promise(r => setTimeout(r, 120));
+      } else {
+        el.innerHTML = line.text;
+        await new Promise(r => setTimeout(r, 260));
+      }
+    }
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    body.appendChild(cursor);
+  }
+
+  if (reduceMotion) {
+    renderStatic();
+  } else {
+    typeSequence();
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Footer date
+  document.getElementById('deployDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+</script>
+
+</body>
+</html>
